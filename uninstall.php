@@ -12,3 +12,4 @@ if (!defined('WP_UNINSTALL_PLUGIN')) {
 
 // Delete options
 delete_option('disable_all_comments_activated');
+delete_option('disable_all_comments_settings');

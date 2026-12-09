@@ -2,11 +2,11 @@
 Contributors: ivanlin
 Tags: comments, disable comments, remove comments, spam, security
 Requires at least: 4.7
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 1.1.0
-License: Apache-2.0
-License URI: https://www.apache.org/licenses/LICENSE-2.0
+Stable tag: 1.2.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://yblog.org
 
 完全禁用 WordPress 網站的所有留言功能，包括 REST API、XML-RPC 與 RSS Feed。
@@ -55,6 +55,13 @@ Donate link: https://yblog.org
 此外掛與大多數 WordPress 主題和外掛相容。
 
 == Changelog ==
+
+= 1.2.0 =
+* 修正：區塊編輯器的註記與表情回應恢復正常。1.1.0 移除了 /wp/v2/comments 路由，但編輯器的註記（類型 note）與 WordPress 7.2 新增的表情回應（類型 reaction）也走這個路由。現在這兩種類型的請求會交給 WordPress 處理，只有能編輯該文章的使用者可以使用；其他留言請求仍回 404。
+* 新增：可在「設定 > Disable Comments」連同註記與表情回應一起停用，編輯器將不再顯示註記面板。
+* 新增：Update URI 標頭。WordPress.org 上有另一個同名的「Disable All Comments」外掛，WordPress 不會再把它當成本外掛的更新。
+* 已在 WordPress 7.2 測試
+* 修正：readme 的授權與外掛標頭、LICENSE 檔一致（GPLv2 或更新版本）
 
 = 1.1.0 =
 * 新增：完整阻擋直接 POST 至 wp-comments-post.php 的功能
